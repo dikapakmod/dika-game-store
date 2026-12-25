@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101522">
 <title>DIKA GAME STORE</title>
-<style>
+.music-widget{position:fixed;top:16px;right:16px;z-index:50}
+.music-toggle{background:#26334c;border:1px solid #53617d;padding:10px 13px;border-radius:10px;color:white;cursor:pointer}
+.music-panel{display:none;position:absolute;right:0;top:48px;width:min(320px,calc(100vw - 32px));padding:8px;background:#141c2e;border:1px solid #53617d;border-radius:14px}
+.music-panel.open{display:block}
+.music-panel iframe{display:block;width:100%;height:152px;border:0;border-radius:9px}
+ <style>
 :root{--bg:#0b1020;--text:#f4f7ff;--muted:#9ba9c2;--accent:#7c5cff;--line:#293650}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#20234b 0,#0b1020 42%);color:var(--text);font:15px system-ui,sans-serif;min-height:100vh}
 header{padding:25px 18px 20px;max-width:1050px;margin:auto}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#8a6cff,#3b9bff);display:grid;place-items:center;font-weight:900}
@@ -23,7 +28,17 @@ dialog{border:1px solid var(--line);border-radius:18px;background:#141c2e;color:
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="logo">DG</div><div><h1>DIKA GAME STORE</h1><p>Kumpulan link game dalam satu tempat.</p></div></div></header>
+<header><div class="brand"><div class="logo">DG</div><div><h1>DIKA GAME STORE</h1><p>Kumpulan link game dalam satu tempat.</p></div></div></header><div class="music-widget">
+  <button type="button" class="music-toggle" id="musicToggle">♫ Musik</button>
+  <div class="music-panel" id="musicPanel">
+    <iframe
+      title="Shut It Down - Drake"
+      src="https://open.spotify.com/embed/track/4BDgGQXx7jO2JgC7bpFsIv?utm_source=generator"
+      loading="lazy"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+    </iframe>
+  </div>
+</div>
 <main>
 <div class="toolbar">
  <div class="search"><input id="search" type="search" placeholder="Cari nama game..."></div>
@@ -58,6 +73,11 @@ const SUPABASE_URL = "https://vaikqfixiislpxptpgoy.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_XTDq9QWxwKMG-RGL36MeUw_4uGD6qbN";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const $ = id => document.getElementById(id);
+ $('musicToggle').addEventListener('click',()=>{
+  const panel=$('musicPanel');
+  const open=panel.classList.toggle('open');
+  $('musicToggle').setAttribute('aria-expanded',String(open));
+});
 let games = [], isAdmin = false;
 const safeUrl = value => {try{const u=new URL(value);return ['http:','https:'].includes(u.protocol)?u.href:null}catch{return null}};
 function setStatus(t){$('status').textContent=t}
