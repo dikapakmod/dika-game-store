@@ -12,19 +12,20 @@
 .music-panel.open{display:block}
 .music-panel iframe{display:block;width:100%;height:152px;border:0;border-radius:9px}
 :root{--bg:#0b1020;--text:#f4f7ff;--muted:#9ba9c2;--accent:#7c5cff;--line:#293650}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#20234b 0,#0b1020 42%);color:var(--text);font:15px system-ui,sans-serif;min-height:100vh}
-header{padding:25px 18px 20px;max-width:1050px;margin:auto}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#8a6cff,#3b9bff);display:grid;place-items:center;font-weight:900}
-h1{font-size:22px;margin:0}header p{color:var(--muted);margin:7px 0 0}main{max-width:1050px;margin:auto;padding:0 18px 45px}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0 20px}.search{flex:1;min-width:190px}
-input,select,textarea{width:100%;border:1px solid var(--line);background:#10182a;color:var(--text);border-radius:12px;padding:13px;font:inherit}
-button,.download{border:0;border-radius:12px;padding:12px 16px;background:var(--accent);color:white;font:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}
-.secondary{background:#26334c}.danger{background:#542a3a;color:#ffc4d1}
-.section-title{display:flex;justify-content:space-between;align-items:center;margin:24px 0 13px}.section-title h2{font-size:18px;margin:0}.count,.status{color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:14px}.card{background:linear-gradient(160deg,#18233a,#111a2c);border:1px solid var(--line);border-radius:17px;overflow:hidden}
-.cover{height:135px;background:linear-gradient(135deg,#29375a,#222044);display:grid;place-items:center;color:#b8aaff;font-size:42px;overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover}
-.card-body{padding:14px}.tag{display:inline-block;font-size:11px;color:#c7bbff;background:#392f68;padding:5px 9px;border-radius:20px;margin-bottom:8px}.card h3{font-size:16px;margin:0 0 6px;overflow-wrap:anywhere}.desc{color:var(--muted);font-size:13px;min-height:34px;white-space:pre-wrap}
-.card-actions{display:flex;gap:8px;margin-top:13px}.card-actions a{flex:1}.card-actions button{padding:9px 11px}.empty{padding:35px 15px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px;grid-column:1/-1}
-dialog{border:1px solid var(--line);border-radius:18px;background:#141c2e;color:var(--text);width:min(500px,calc(100% - 28px));padding:0}dialog::backdrop{background:#050914c9}.modal{padding:20px}.modal h2{margin:0 0 16px}.field{margin:12px 0}.field label{display:block;font-size:13px;color:#c5cee0;margin-bottom:7px}.form-actions{display:flex;gap:9px;justify-content:flex-end;margin-top:18px}.admin-tools{display:flex;gap:8px}.hidden{display:none!important}footer{text-align:center;color:#71809b;font-size:12px;padding:25px}
+*{box-sizing:border-box}body{
+  margin:0;
+  background-color:#0b1020;
+  background-image:
+    linear-gradient(rgba(7,10,20,.65),rgba(7,10,20,.75)),
+    url('https://i.ibb.co.com/tSMCgR7/IMG-2305.jpg');
+  background-position:center;
+  background-size:cover;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+  color:var(--text);
+  font:15px system-ui,sans-serif;
+  min-height:100vh;
+}
 </style>
 </head>
 <body>
