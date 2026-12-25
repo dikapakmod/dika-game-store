@@ -117,6 +117,22 @@ footer{text-align:center;color:#71809b;font-size:12px;padding:25px}
 const SUPABASE_URL = "https://vaikqfixiislpxptpgoy.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_XTDq9QWxwKMG-RGL36MeUw_4uGD6qbN";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  async function updateVisitorCount() {
+  const display = document.getElementById("visitorCount");
+
+  try {
+    const { data, error } = await db.rpc("increment_site_visits");
+    if (error) throw error;
+
+    display.textContent = "👁️ Total pengunjung: " +
+      Number(data).toLocaleString("id-ID");
+  } catch (error) {
+    display.textContent = "👁️ Pengunjung belum tersedia";
+    console.error(error);
+  }
+}
+
+updateVisitorCount();
 const $ = id => document.getElementById(id);
  $('musicToggle').addEventListener('click',()=>{
   const panel=$('musicPanel');
