@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101522">
+<title>DIKA GAME STORE</title>
+<style>
+:root{--bg:#0b1020;--text:#f4f7ff;--muted:#9ba9c2;--accent:#7c5cff;--line:#293650}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#20234b 0,#0b1020 42%);color:var(--text);font:15px system-ui,sans-serif;min-height:100vh}
+header{padding:25px 18px 20px;max-width:1050px;margin:auto}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#8a6cff,#3b9bff);display:grid;place-items:center;font-weight:900}
+h1{font-size:22px;margin:0}header p{color:var(--muted);margin:7px 0 0}main{max-width:1050px;margin:auto;padding:0 18px 45px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0 20px}.search{flex:1;min-width:190px}
+input,select,textarea{width:100%;border:1px solid var(--line);background:#10182a;color:var(--text);border-radius:12px;padding:13px;font:inherit}
+button,.download{border:0;border-radius:12px;padding:12px 16px;background:var(--accent);color:white;font:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.secondary{background:#26334c}.danger{background:#542a3a;color:#ffc4d1}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:24px 0 13px}.section-title h2{font-size:18px;margin:0}.count,.status{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:14px}.card{background:linear-gradient(160deg,#18233a,#111a2c);border:1px solid var(--line);border-radius:17px;overflow:hidden}
+.cover{height:135px;background:linear-gradient(135deg,#29375a,#222044);display:grid;place-items:center;color:#b8aaff;font-size:42px;overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover}
+.card-body{padding:14px}.tag{display:inline-block;font-size:11px;color:#c7bbff;background:#392f68;padding:5px 9px;border-radius:20px;margin-bottom:8px}.card h3{font-size:16px;margin:0 0 6px;overflow-wrap:anywhere}.desc{color:var(--muted);font-size:13px;min-height:34px;white-space:pre-wrap}
+.card-actions{display:flex;gap:8px;margin-top:13px}.card-actions a{flex:1}.card-actions button{padding:9px 11px}.empty{padding:35px 15px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px;grid-column:1/-1}
+dialog{border:1px solid var(--line);border-radius:18px;background:#141c2e;color:var(--text);width:min(500px,calc(100% - 28px));padding:0}dialog::backdrop{background:#050914c9}.modal{padding:20px}.modal h2{margin:0 0 16px}.field{margin:12px 0}.field label{display:block;font-size:13px;color:#c5cee0;margin-bottom:7px}.form-actions{display:flex;gap:9px;justify-content:flex-end;margin-top:18px}.admin-tools{display:flex;gap:8px}.hidden{display:none!important}footer{text-align:center;color:#71809b;font-size:12px;padding:25px}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">DG</div><div><h1>DIKA GAME STORE</h1><p>Kumpulan link game dalam satu tempat.</p></div></div></header>
+<main>
+<div class="toolbar">
+ <div class="search"><input id="search" type="search" placeholder="Cari nama game..."></div>
+ <select id="filter" style="max-width:175px"><option value="">Semua kategori</option><option>Android</option><option>PC</option><option>Emulator</option><option>Lainnya</option></select>
+ <button id="loginBtn" class="secondary">Login Admin</button>
+ <div id="adminTools" class="admin-tools hidden"><button id="addBtn">＋ Tambah Game</button><button id="logoutBtn" class="secondary">Keluar</button></div>
+</div>
+<p id="status" class="status">Menghubungkan ke database...</p>
+<div class="section-title"><h2>Daftar Game</h2><span class="count" id="count">0 game</span></div>
+<section class="grid" id="games"></section>
+</main>
+<footer>DIKA GAME STORE · Dikelola oleh admin.</footer>
+<dialog id="authDialog"><form class="modal" id="authForm">
+<h2>Login Admin</h2>
+<div class="field"><label>Email admin</label><input id="email" type="email" required autocomplete="username"></div>
+<div class="field"><label>Password</label><input id="password" type="password" required autocomplete="current-password"></div>
+<div class="form-actions"><button type="button" class="secondary" id="closeAuth">Batal</button><button type="submit">Masuk</button></div>
+</form></dialog>
+<dialog id="gameDialog"><form class="modal" id="gameForm">
+<h2 id="dialogTitle">Tambah Game</h2><input type="hidden" id="editId">
+<div class="field"><label>Nama game *</label><input id="name" required maxlength="70"></div>
+<div class="field"><label>Link file / download *</label><input id="url" type="url" required placeholder="https://..."></div>
+<div class="field"><label>Link gambar (opsional)</label><input id="image" type="url" placeholder="https://...jpg"></div>
+<div class="field"><label>Kategori</label><select id="category"><option>Android</option><option>PC</option><option>Emulator</option><option>Lainnya</option></select></div>
+<div class="field"><label>Deskripsi</label><textarea id="description" rows="2" maxlength="180"></textarea></div>
+<div class="form-actions"><button type="button" class="secondary" id="cancelBtn">Batal</button><button type="submit">Simpan Game</button></div>
+</form></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// Konfigurasi project Supabase DIKA GAME STORE
+const SUPABASE_URL = "https://vaikqfixiislpxptpgoy.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_XTDq9QWxwKMG-RGL36MeUw_4uGD6qbN";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const $ = id => document.getElementById(id);
+let games = [], isAdmin = false;
+const safeUrl = value => {try{const u=new URL(value);return ['http:','https:'].includes(u.protocol)?u.href:null}catch{return null}};
+function setStatus(t){$('status').textContent=t}
+function setAdmin(v){isAdmin=v;$('adminTools').classList.toggle('hidden',!v);$('loginBtn').classList.toggle('hidden',v)}
+function render(){
+ const q=$('search').value.trim().toLowerCase(),cat=$('filter').value;
+ const shown=games.filter(g=>(String(g.name||'').toLowerCase().includes(q)||String(g.description||'').toLowerCase().includes(q))&&(!cat||g.category===cat));
+ $('count').textContent=shown.length+' game';$('games').innerHTML='';
+ if(!shown.length){$('games').innerHTML='<div class="empty">Belum ada game yang cocok.</div>';return}
+ shown.forEach(g=>{
+  const card=document.createElement('article');card.className='card';
+  const cover=document.createElement('div');cover.className='cover';const iu=g.image&&safeUrl(g.image);
+  if(iu){const img=document.createElement('img');img.src=iu;img.alt='Cover '+g.name;img.onerror=()=>cover.textContent='🎮';cover.append(img)}else cover.textContent='🎮';
+  const body=document.createElement('div');body.className='card-body';
+  const tag=document.createElement('span');tag.className='tag';tag.textContent=g.category||'Lainnya';
+  const title=document.createElement('h3');title.textContent=g.name;
+  const desc=document.createElement('p');desc.className='desc';desc.textContent=g.description||'Tidak ada deskripsi.';
+  const actions=document.createElement('div');actions.className='card-actions';
+  const link=document.createElement('a');link.className='download';link.textContent='↗ Buka Link';link.href=safeUrl(g.url)||'#';link.target='_blank';link.rel='noopener noreferrer';actions.append(link);
+  if(isAdmin){const edit=document.createElement('button');edit.className='secondary';edit.textContent='Edit';edit.onclick=()=>openForm(g);const del=document.createElement('button');del.className='danger';del.textContent='Hapus';del.onclick=()=>removeGame(g.id);actions.append(edit,del)}
+  body.append(tag,title,desc,actions);card.append(cover,body);$('games').append(card);
+ });
+}
+async function loadGames(){
+ setStatus('Memuat daftar game...');
+ const {data,error}=await db.from('games').select('*').order('created_at',{ascending:false});
+ if(error){setStatus('Gagal memuat: '+error.message);return}
+ games=data||[];render();setStatus(isAdmin?'Login sebagai admin.':'Mode pengunjung: hanya melihat game.');
+}
+function openForm(g=null){
+ $('gameForm').reset();$('editId').value=g?g.id:'';$('dialogTitle').textContent=g?'Edit Game':'Tambah Game';
+ if(g){$('name').value=g.name||'';$('url').value=g.url||'';$('image').value=g.image||'';$('category').value=g.category||'Lainnya';$('description').value=g.description||''}
+ $('gameDialog').showModal();
+}
+async function removeGame(id){
+ if(!confirm('Hapus game ini?'))return;
+ const {error}=await db.from('games').delete().eq('id',id);
+ if(error){alert('Gagal menghapus: '+error.message);return}await loadGames();
+}
+$('loginBtn').onclick=()=>$('authDialog').showModal();
+$('closeAuth').onclick=()=>$('authDialog').close();
+$('logoutBtn').onclick=async()=>{await db.auth.signOut();setAdmin(false);render();setStatus('Mode pengunjung aktif.')};
+$('addBtn').onclick=()=>openForm();$('cancelBtn').onclick=()=>$('gameDialog').close();
+$('search').addEventListener('input',render);$('filter').addEventListener('change',render);
+$('authForm').addEventListener('submit',async e=>{
+ e.preventDefault();const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+ if(error){alert('Login gagal: '+error.message);return}
+ $('authDialog').close();setAdmin(true);await loadGames();
+});
+$('gameForm').addEventListener('submit',async e=>{
+ e.preventDefault();const url=safeUrl($('url').value.trim()),image=$('image').value.trim();
+ if(!url){alert('Link download harus http/https');return}if(image&&!safeUrl(image)){alert('Link gambar tidak valid');return}
+ const id=$('editId').value,item={name:$('name').value.trim(),url,image:image||null,category:$('category').value,description:$('description').value.trim()};
+ const result=id?await db.from('games').update(item).eq('id',id):await db.from('games').insert(item);
+ if(result.error){alert('Gagal menyimpan: '+result.error.message);return}
+ $('gameDialog').close();await loadGames();
+});
+db.auth.onAuthStateChange((_event,session)=>{setAdmin(!!session);render()});
+(async()=>{const {data}=await db.auth.getSession();setAdmin(!!data.session);await loadGames()})();
+</script>
+</body>
+</html>
